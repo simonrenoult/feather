@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}{{ match.home_team.name }} vs {{ match.away_team.name }} — Feather{% endblock %}
+
+{% block content %}
+  <h1>
+    <a href="{% url 'team-detail' match.home_team.pk %}" style="color: inherit;">{{ match.home_team.name }}</a>
+    <span class="meta">vs</span>
+    <a href="{% url 'team-detail' match.away_team.pk %}" style="color: inherit;">{{ match.away_team.name }}</a>
+    <span class="card-subtitle"><a href="{% url 'championship-detail' match.championship.pk %}" style="color: inherit;">{{ match.championship.name }}</a></span>
+  </h1>
+
+  {% if match.date %}
+    <p class="meta" style="margin-top: 0.25rem;">{{ match.date }}</p>
+  {% endif %}
+
+  <div class="cards" style="margin-top: 1.5rem;">
+
+    <!-- Result -->
+    <div class="card">
+      <div class="card-title">Result</div>
+      <div class="sections">
+        <div>
+          <div class="section-title">Home</div>
+          <div style="font-size: 1.5rem; font-weight: 700;">
+            <a href="{% url 'team-detail' match.home_team.pk %}" style="color: inherit;">{{ match.home_team.name }}</a>
+          </div>
+          <div class="meta">{{ match.home_team.club }}</div>
+        </div>
+        <div style="align-self: center; font-size: 1.25rem; color: #888;">vs</div>
+        <div>
+          <div class="section-title">Away</div>
+          <div style="font-size: 1.5rem; font-weight: 700;">
+            <a href="{% url 'team-detail' match.away_team.pk %}" style="color: inherit;">{{ match.away_team.name }}</a>
+          </div>
+          <div class="meta">{{ match.away_team.club }}</div>
+        </div>
+        <div>
+          <div class="section-title">Winner</div>
+          {% if match.winner %}
+            <div style="font-size: 1.5rem; font-weight: 700; color: #2a7a2a;">
+              <a href="{% url 'team-detail' match.winner.pk %}" style="color: inherit;">{{ match.winner.name }}</a>
+            </div>
+          {% else %}
+            <div style="font-size: 1.5rem; font-weight: 700; color: #888;">—</div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Rubbers -->
+    <div class="card">
+      <div class="card-title">Rubbers</div>
+      {% with rubbers=match.rubbers.all %}
+        {% if rubbers %}
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+            <thead>
+              <tr style="border-bottom: 2px solid #e0e0e0; text-align: left;">
+                <th style="padding: 0.4rem 0.5rem;">Discipline</th>
+                <th style="padding: 0.4rem 0.5rem;">Home</th>
+                <th style="padding: 0.4rem 0.5rem;">Away</th>
+                <th style="padding: 0.4rem 0.5rem; text-align: center;">Set 1</th>
+                <th style="padding: 0.4rem 0.5rem; text-align: center;">Set 2</th>
+                <th style="padding: 0.4rem 0.5rem; text-align: center;">Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for rubber in rubbers %}
+                <tr style="border-bottom: 1px solid #f0f0f0;">
+                  <td style="padding: 0.4rem 0.5rem; font-weight: 500;">{{ rubber.get_discipline_display }}</td>
+                  <td style="padding: 0.4rem 0.5rem;">
+                    {% for p in rubber.home_players.all %}
+                      <a href="{% url 'member-detail' p.pk %}" style="color: inherit;">{{ p.first_name }} {{ p.last_name }}</a>{% if not forloop.last %}<br>{% endif %}
+                    {% empty %}
+                      <span class="meta">TBD</span>
+                    {% endfor %}
+                  </td>
+                  <td style="padding: 0.4rem 0.5rem;">
+                    {% for p in rubber.away_players.all %}
+                      <a href="{% url 'member-detail' p.pk %}" style="color: inherit;">{{ p.first_name }} {{ p.last_name }}</a>{% if not forloop.last %}<br>{% endif %}
+                    {% empty %}
+                      <span class="meta">TBD</span>
+                    {% endfor %}
+                  </td>
+                  <td style="padding: 0.4rem 0.5rem; text-align: center; font-variant-numeric: tabular-nums;">
+                    {% if rubber.set1_home is not None %}{{ rubber.set1_home }}–{{ rubber.set1_away }}{% else %}<span class="meta">—</span>{% endif %}
+                  </td>
+                  <td style="padding: 0.4rem 0.5rem; text-align: center; font-variant-numeric: tabular-nums;">
+                    {% if rubber.set2_home is not None %}{{ rubber.set2_home }}–{{ rubber.set2_away }}{% else %}<span class="meta">—</span>{% endif %}
+                  </td>
+                  <td style="padding: 0.4rem 0.5rem; text-align: center;">
+                    {% if rubber.winner == 'home' %}
+                      <span style="color: #2a7a2a; font-weight: 600;">H</span>
+                    {% elif rubber.winner == 'away' %}
+                      <span style="color: #c0392b; font-weight: 600;">A</span>
+                    {% else %}
+                      <span class="meta">—</span>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <p class="empty">No rubbers recorded yet.</p>
+        {% endif %}
+      {% endwith %}
+    </div>
+
+  </div>
+{% endblock %}

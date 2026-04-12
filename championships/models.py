@@ -28,6 +28,7 @@ class Match(models.Model):
     home_team = models.ForeignKey('clubs.Team', on_delete=models.CASCADE, related_name='home_matches')
     away_team = models.ForeignKey('clubs.Team', on_delete=models.CASCADE, related_name='away_matches')
     winner = models.ForeignKey('clubs.Team', on_delete=models.SET_NULL, null=True, blank=True, related_name='won_matches')
+    date = models.DateField(null=True, blank=True)
 
     class Meta:
         constraints = [
@@ -39,3 +40,40 @@ class Match(models.Model):
 
     def __str__(self):
         return f"{self.championship} — {self.home_team} vs {self.away_team}"
+
+
+class Rubber(models.Model):
+    DISCIPLINE_CHOICES = [
+        ('MS1', "Men's singles 1"),
+        ('MS2', "Men's singles 2"),
+        ('WS',  "Women's singles"),
+        ('MD',  "Men's doubles"),
+        ('WD',  "Women's doubles"),
+        ('MX1', "Mixed doubles 1"),
+        ('MX2', "Mixed doubles 2"),
+    ]
+    WINNER_CHOICES = [
+        ('home', 'Home'),
+        ('away', 'Away'),
+    ]
+
+    match = models.ForeignKey(Match, on_delete=models.CASCADE, related_name='rubbers')
+    discipline = models.CharField(max_length=3, choices=DISCIPLINE_CHOICES)
+    home_players = models.ManyToManyField('clubs.Member', related_name='home_rubbers', blank=True)
+    away_players = models.ManyToManyField('clubs.Member', related_name='away_rubbers', blank=True)
+    winner = models.CharField(max_length=4, choices=WINNER_CHOICES, null=True, blank=True)
+    set1_home = models.PositiveSmallIntegerField(null=True, blank=True)
+    set1_away = models.PositiveSmallIntegerField(null=True, blank=True)
+    set2_home = models.PositiveSmallIntegerField(null=True, blank=True)
+    set2_away = models.PositiveSmallIntegerField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['match', 'discipline'],
+                name='unique_rubber',
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.match} — {self.get_discipline_display()}"

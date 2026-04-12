@@ -53,7 +53,7 @@
             <li style="padding: 0.4rem 0; border-bottom: 1px solid #f0f0f0;">
               <span class="meta" style="font-size: 0.75rem;">{{ m.type }}</span>
               — <a href="{% url m.competition_url_name m.competition_pk %}" class="meta">{{ m.competition_name }}</a>
-              — vs <a href="{% url m.opponent_url_name m.opponent_pk %}" style="color: inherit;">{{ m.opponent_name }}</a>
+              — {% if m.match_url_name %}<a href="{% url m.match_url_name m.match_pk %}" style="color: inherit;">vs {{ m.opponent_name }}</a>{% else %}vs <a href="{% url m.opponent_url_name m.opponent_pk %}" style="color: inherit;">{{ m.opponent_name }}</a>{% endif %}
               {% if m.result == 'W' %}
                 <span style="color: #2a7a2a; font-size: 0.8rem; margin-left: 0.4rem;">W</span>
               {% elif m.result == 'L' %}

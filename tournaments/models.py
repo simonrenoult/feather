@@ -14,6 +14,10 @@ class TournamentMatch(models.Model):
     player_1 = models.ForeignKey('clubs.Member', on_delete=models.CASCADE, related_name='tournament_matches_as_player_1')
     player_2 = models.ForeignKey('clubs.Member', on_delete=models.CASCADE, related_name='tournament_matches_as_player_2')
     winner = models.ForeignKey('clubs.Member', on_delete=models.SET_NULL, null=True, blank=True, related_name='won_tournament_matches')
+    set1_p1 = models.PositiveSmallIntegerField(null=True, blank=True)
+    set1_p2 = models.PositiveSmallIntegerField(null=True, blank=True)
+    set2_p1 = models.PositiveSmallIntegerField(null=True, blank=True)
+    set2_p2 = models.PositiveSmallIntegerField(null=True, blank=True)
 
     class Meta:
         constraints = [

@@ -74,7 +74,7 @@
         <ul>
           {% for m in matches %}
             <li style="padding: 0.4rem 0; border-bottom: 1px solid #f0f0f0; font-size: 0.9rem;">
-              <span class="meta">{{ m.championship.name }}</span>
+              <a href="{% url 'championship-match-detail' m.pk %}" class="meta">{{ m.championship.name }}</a>
               {% if m.home_team == team %}
                 <span style="font-size: 0.75rem; background: #f0f0f0; border-radius: 3px; padding: 0 4px; margin: 0 4px;">H</span>
                 vs <a href="{% url 'team-detail' m.away_team.pk %}" style="color: inherit;">{{ m.away_team.name }}</a>

@@ -70,6 +70,8 @@ class MemberDetailView(DetailView):
                 result = 'W' if m.winner_id == my_team_id else 'L'
             match_history.append({
                 'type': 'Championship',
+                'match_pk': m.pk,
+                'match_url_name': 'championship-match-detail',
                 'competition_name': m.championship.name,
                 'competition_pk': m.championship.pk,
                 'competition_url_name': 'championship-detail',
@@ -86,6 +88,8 @@ class MemberDetailView(DetailView):
                 result = 'W' if m.winner_id == member.pk else 'L'
             match_history.append({
                 'type': 'Tournament',
+                'match_pk': None,
+                'match_url_name': None,
                 'competition_name': m.tournament.name,
                 'competition_pk': m.tournament.pk,
                 'competition_url_name': 'tournament-detail',

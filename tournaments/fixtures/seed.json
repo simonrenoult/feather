@@ -1,13 +1,28 @@
 [
-  {"model": "tournaments.tournament", "pk": 1, "fields": {"name": "Paris Singles Open", "participants": [1, 2, 4, 5, 7]}},
-  {"model": "tournaments.tournament", "pk": 2, "fields": {"name": "Club Friendly Doubles", "participants": [1, 3, 5, 6]}},
+  {"model": "tournaments.tournament", "pk": 1, "fields": {"name": "Paris Singles Open",                "participants": [1, 2, 4, 5, 7]}},
+  {"model": "tournaments.tournament", "pk": 2, "fields": {"name": "Club Friendly Singles",             "participants": [1, 3, 5, 6]}},
+  {"model": "tournaments.tournament", "pk": 3, "fields": {"name": "Île-de-France Singles Championship","participants": [2, 4, 8, 12, 14, 18, 22]}},
+  {"model": "tournaments.tournament", "pk": 4, "fields": {"name": "Summer Singles Cup",                "participants": [1, 5, 9, 16, 20, 22]}},
 
-  {"model": "tournaments.tournamentmatch", "pk": 1, "fields": {"tournament": 1, "player_1": 1, "player_2": 2, "winner": 1}},
-  {"model": "tournaments.tournamentmatch", "pk": 2, "fields": {"tournament": 1, "player_1": 1, "player_2": 4, "winner": 4}},
-  {"model": "tournaments.tournamentmatch", "pk": 3, "fields": {"tournament": 1, "player_1": 2, "player_2": 4, "winner": 2}},
-  {"model": "tournaments.tournamentmatch", "pk": 4, "fields": {"tournament": 1, "player_1": 5, "player_2": 7, "winner": 5}},
-  {"model": "tournaments.tournamentmatch", "pk": 5, "fields": {"tournament": 1, "player_1": 5, "player_2": 1, "winner": null}},
-  {"model": "tournaments.tournamentmatch", "pk": 6, "fields": {"tournament": 2, "player_1": 1, "player_2": 3, "winner": 3}},
-  {"model": "tournaments.tournamentmatch", "pk": 7, "fields": {"tournament": 2, "player_1": 5, "player_2": 6, "winner": 5}},
-  {"model": "tournaments.tournamentmatch", "pk": 8, "fields": {"tournament": 2, "player_1": 1, "player_2": 6, "winner": 1}}
+  {"model": "tournaments.tournamentmatch", "pk":  1, "fields": {"tournament": 1, "player_1":  1, "player_2":  2, "winner":  1, "set1_p1": 21, "set1_p2": 14, "set2_p1": 21, "set2_p2": 17}},
+  {"model": "tournaments.tournamentmatch", "pk":  2, "fields": {"tournament": 1, "player_1":  1, "player_2":  4, "winner":  4, "set1_p1": 19, "set1_p2": 21, "set2_p1": 18, "set2_p2": 21}},
+  {"model": "tournaments.tournamentmatch", "pk":  3, "fields": {"tournament": 1, "player_1":  2, "player_2":  4, "winner":  2, "set1_p1": 21, "set1_p2": 16, "set2_p1": 21, "set2_p2": 18}},
+  {"model": "tournaments.tournamentmatch", "pk":  4, "fields": {"tournament": 1, "player_1":  5, "player_2":  7, "winner":  5, "set1_p1": 21, "set1_p2": 13, "set2_p1": 21, "set2_p2": 15}},
+  {"model": "tournaments.tournamentmatch", "pk":  5, "fields": {"tournament": 1, "player_1":  5, "player_2":  1, "winner": null, "set1_p1": null, "set1_p2": null, "set2_p1": null, "set2_p2": null}},
+
+  {"model": "tournaments.tournamentmatch", "pk":  6, "fields": {"tournament": 2, "player_1":  1, "player_2":  3, "winner":  3, "set1_p1": 15, "set1_p2": 21, "set2_p1": 18, "set2_p2": 21}},
+  {"model": "tournaments.tournamentmatch", "pk":  7, "fields": {"tournament": 2, "player_1":  5, "player_2":  6, "winner":  5, "set1_p1": 21, "set1_p2": 11, "set2_p1": 21, "set2_p2": 16}},
+  {"model": "tournaments.tournamentmatch", "pk":  8, "fields": {"tournament": 2, "player_1":  1, "player_2":  6, "winner":  1, "set1_p1": 21, "set1_p2": 18, "set2_p1": 21, "set2_p2": 14}},
+
+  {"model": "tournaments.tournamentmatch", "pk":  9, "fields": {"tournament": 3, "player_1":  2, "player_2":  8, "winner":  8, "set1_p1": 17, "set1_p2": 21, "set2_p1": 16, "set2_p2": 21}},
+  {"model": "tournaments.tournamentmatch", "pk": 10, "fields": {"tournament": 3, "player_1":  4, "player_2": 12, "winner": 12, "set1_p1": 19, "set1_p2": 21, "set2_p1": 18, "set2_p2": 21}},
+  {"model": "tournaments.tournamentmatch", "pk": 11, "fields": {"tournament": 3, "player_1": 14, "player_2": 18, "winner": 18, "set1_p1": 16, "set1_p2": 21, "set2_p1": 14, "set2_p2": 21}},
+  {"model": "tournaments.tournamentmatch", "pk": 12, "fields": {"tournament": 3, "player_1":  8, "player_2": 22, "winner": 22, "set1_p1": 19, "set1_p2": 21, "set2_p1": 18, "set2_p2": 21}},
+  {"model": "tournaments.tournamentmatch", "pk": 13, "fields": {"tournament": 3, "player_1": 12, "player_2": 18, "winner": 18, "set1_p1": 18, "set1_p2": 21, "set2_p1": 17, "set2_p2": 21}},
+  {"model": "tournaments.tournamentmatch", "pk": 14, "fields": {"tournament": 3, "player_1": 18, "player_2": 22, "winner": null, "set1_p1": null, "set1_p2": null, "set2_p1": null, "set2_p2": null}},
+
+  {"model": "tournaments.tournamentmatch", "pk": 15, "fields": {"tournament": 4, "player_1":  5, "player_2":  1, "winner":  5, "set1_p1": 21, "set1_p2": 17, "set2_p1": 21, "set2_p2": 15}},
+  {"model": "tournaments.tournamentmatch", "pk": 16, "fields": {"tournament": 4, "player_1":  9, "player_2": 16, "winner": 16, "set1_p1": 14, "set1_p2": 21, "set2_p1": 16, "set2_p2": 21}},
+  {"model": "tournaments.tournamentmatch", "pk": 17, "fields": {"tournament": 4, "player_1": 20, "player_2": 22, "winner": 22, "set1_p1": 18, "set1_p2": 21, "set2_p1": 16, "set2_p2": 21}},
+  {"model": "tournaments.tournamentmatch", "pk": 18, "fields": {"tournament": 4, "player_1":  5, "player_2": 16, "winner": null, "set1_p1": null, "set1_p2": null, "set2_p1": null, "set2_p2": null}}
 ]

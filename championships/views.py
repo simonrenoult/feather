@@ -1,6 +1,6 @@
 from django.views.generic import DetailView, ListView
 
-from championships.models import Championship
+from championships.models import Championship, Match
 
 
 class ChampionshipListView(ListView):
@@ -65,3 +65,17 @@ class ChampionshipDetailView(DetailView):
         standings.sort(key=lambda r: (-r['wins'], r['losses']))
         ctx['standings'] = standings
         return ctx
+
+
+class MatchDetailView(DetailView):
+    model = Match
+    template_name = 'championships/match_detail.html'
+    context_object_name = 'match'
+
+    def get_queryset(self):
+        return Match.objects.select_related(
+            'championship', 'home_team', 'away_team', 'winner',
+        ).prefetch_related(
+            'rubbers__home_players',
+            'rubbers__away_players',
+        )

@@ -71,9 +71,8 @@
         <ul>
           {% for m in championship.matches.all %}
             <li style="padding: 0.4rem 0; border-bottom: 1px solid #f0f0f0; font-size: 0.9rem;">
-              <a href="{% url 'team-detail' m.home_team.pk %}" style="color: inherit;">{{ m.home_team.name }}</a>
-              <span class="meta">vs</span>
-              <a href="{% url 'team-detail' m.away_team.pk %}" style="color: inherit;">{{ m.away_team.name }}</a>
+              {% if m.date %}<span class="meta" style="margin-right: 0.4rem;">{{ m.date }}</span>{% endif %}
+              <a href="{% url 'championship-match-detail' m.pk %}" style="color: inherit;">{{ m.home_team.name }} vs {{ m.away_team.name }}</a>
               {% if m.winner %}
                 — <span style="font-weight: 600;">{{ m.winner.name }}</span> <span class="meta">wins</span>
               {% else %}

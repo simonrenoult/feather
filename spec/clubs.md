@@ -35,6 +35,10 @@ A club is the central entity. It has members and teams.
 - `name` — string
 - `members` — M2M to Member (optional)
 
+## Seed data
+
+5 clubs, 25 members, 6 teams. Each team has 2 men and 2 women to support all 7 rubber disciplines.
+
 ## Club detail page
 
 URL: `/clubs/<pk>/` — name `club-detail`. Shows two cards: Members (name + ELO ranks, linked to member detail) and Teams (name linked to team detail, championships listed, members listed).

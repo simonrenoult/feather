@@ -47,20 +47,38 @@
     <div class="card">
       <div class="card-title">Matches <span class="card-subtitle">{{ tournament.matches.count }}</span></div>
       {% if tournament.matches.all %}
-        <ul>
-          {% for m in tournament.matches.all %}
-            <li style="padding: 0.4rem 0; border-bottom: 1px solid #f0f0f0; font-size: 0.9rem;">
-              <a href="{% url 'member-detail' m.player_1.pk %}" style="color: inherit;">{{ m.player_1.first_name }} {{ m.player_1.last_name }}</a>
-              <span class="meta">vs</span>
-              <a href="{% url 'member-detail' m.player_2.pk %}" style="color: inherit;">{{ m.player_2.first_name }} {{ m.player_2.last_name }}</a>
-              {% if m.winner %}
-                — <a href="{% url 'member-detail' m.winner.pk %}" style="color: inherit; font-weight: 600;">{{ m.winner.first_name }} {{ m.winner.last_name }}</a> <span class="meta">wins</span>
-              {% else %}
-                <span class="meta" style="margin-left: 0.4rem;">pending</span>
-              {% endif %}
-            </li>
-          {% endfor %}
-        </ul>
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+          <thead>
+            <tr style="border-bottom: 2px solid #e0e0e0; text-align: left;">
+              <th style="padding: 0.4rem 0.5rem;">Player 1</th>
+              <th style="padding: 0.4rem 0.5rem;">Player 2</th>
+              <th style="padding: 0.4rem 0.5rem; text-align: center;">Set 1</th>
+              <th style="padding: 0.4rem 0.5rem; text-align: center;">Set 2</th>
+              <th style="padding: 0.4rem 0.5rem;">Winner</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for m in tournament.matches.all %}
+              <tr style="border-bottom: 1px solid #f0f0f0;">
+                <td style="padding: 0.4rem 0.5rem;"><a href="{% url 'member-detail' m.player_1.pk %}" style="color: inherit;">{{ m.player_1.first_name }} {{ m.player_1.last_name }}</a></td>
+                <td style="padding: 0.4rem 0.5rem;"><a href="{% url 'member-detail' m.player_2.pk %}" style="color: inherit;">{{ m.player_2.first_name }} {{ m.player_2.last_name }}</a></td>
+                <td style="padding: 0.4rem 0.5rem; text-align: center; font-variant-numeric: tabular-nums;">
+                  {% if m.set1_p1 is not None %}{{ m.set1_p1 }}–{{ m.set1_p2 }}{% else %}<span class="meta">—</span>{% endif %}
+                </td>
+                <td style="padding: 0.4rem 0.5rem; text-align: center; font-variant-numeric: tabular-nums;">
+                  {% if m.set2_p1 is not None %}{{ m.set2_p1 }}–{{ m.set2_p2 }}{% else %}<span class="meta">—</span>{% endif %}
+                </td>
+                <td style="padding: 0.4rem 0.5rem;">
+                  {% if m.winner %}
+                    <a href="{% url 'member-detail' m.winner.pk %}" style="color: #2a7a2a; font-weight: 600;">{{ m.winner.first_name }} {{ m.winner.last_name }}</a>
+                  {% else %}
+                    <span class="meta">pending</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
       {% else %}
         <p class="empty">No matches.</p>
       {% endif %}
