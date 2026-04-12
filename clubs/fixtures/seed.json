@@ -1,0 +1,16 @@
+[
+  {"model": "clubs.club", "pk": 1, "fields": {"name": "Shuttlecock FC"}},
+  {"model": "clubs.club", "pk": 2, "fields": {"name": "Feather & Smash"}},
+
+  {"model": "clubs.member", "pk": 1, "fields": {"club": 1, "first_name": "Alice",   "last_name": "Martin",   "singles_elo": 1420, "doubles_elo": 1380, "mixed_doubles_elo": 1400}},
+  {"model": "clubs.member", "pk": 2, "fields": {"club": 1, "first_name": "Bruno",   "last_name": "Leroy",    "singles_elo": 1250, "doubles_elo": 1310, "mixed_doubles_elo": 1275}},
+  {"model": "clubs.member", "pk": 3, "fields": {"club": 1, "first_name": "Camille", "last_name": "Dupont",   "singles_elo": 1180, "doubles_elo": 1200, "mixed_doubles_elo": 1190}},
+  {"model": "clubs.member", "pk": 4, "fields": {"club": 1, "first_name": "David",   "last_name": "Nguyen",   "singles_elo": 1350, "doubles_elo": 1360, "mixed_doubles_elo": 1320}},
+  {"model": "clubs.member", "pk": 5, "fields": {"club": 2, "first_name": "Emma",    "last_name": "Bernard",  "singles_elo": 1500, "doubles_elo": 1470, "mixed_doubles_elo": 1490}},
+  {"model": "clubs.member", "pk": 6, "fields": {"club": 2, "first_name": "Fabien",  "last_name": "Moreau",   "singles_elo": 1100, "doubles_elo": 1150, "mixed_doubles_elo": 1120}},
+  {"model": "clubs.member", "pk": 7, "fields": {"club": 2, "first_name": "Grace",   "last_name": "Petit",    "singles_elo": 1290, "doubles_elo": 1305, "mixed_doubles_elo": 1280}},
+
+  {"model": "clubs.team", "pk": 1, "fields": {"club": 1, "name": "Shuttlecock A", "members": [1, 2]}},
+  {"model": "clubs.team", "pk": 2, "fields": {"club": 1, "name": "Shuttlecock B", "members": [3, 4]}},
+  {"model": "clubs.team", "pk": 3, "fields": {"club": 2, "name": "Smash Masters",  "members": [5, 6, 7]}}
+]

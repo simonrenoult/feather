@@ -11,6 +11,24 @@ A club is the central entity. It has members and teams.
 - `club` — FK to Club (cascade delete)
 - `first_name`, `last_name` — strings
 - `singles_elo`, `doubles_elo`, `mixed_doubles_elo` — integer ELO scores, default 1000
+- `singles_rank`, `doubles_rank`, `mixed_doubles_rank` — computed alias properties (e.g. `D9`, `R6`)
+
+## ELO rank aliases
+
+| Alias | ELO range     |
+|-------|---------------|
+| P12   | 400 – 600     |
+| P11   | 600 – 800     |
+| P10   | 800 – 1000    |
+| D9    | 1000 – 1200   |
+| D8    | 1200 – 1400   |
+| D7    | 1400 – 1600   |
+| R6    | 1600 – 1800   |
+| R5    | 1800 – 2000   |
+| R4    | 2000 – 2200   |
+| N3    | 2200 – 2400   |
+| N2    | 2400 – 2600   |
+| N1    | 2600 – 2800   |
 
 ### Team
 - `club` — FK to Club (cascade delete)
