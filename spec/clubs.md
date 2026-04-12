@@ -35,6 +35,10 @@ A club is the central entity. It has members and teams.
 - `name` — string
 - `members` — M2M to Member (optional)
 
+## Club detail page
+
+URL: `/clubs/<pk>/` — name `club-detail`. Shows two cards: Members (name + ELO ranks, linked to member detail) and Teams (name linked to team detail, championships listed, members listed).
+
 ## Member detail page
 
 Displays: ELO rankings, overall stats (played/wins/losses), match history, and competitions.

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}{{ club.name }} — Feather{% endblock %}
+
+{% block content %}
+  <h1>{{ club.name }}</h1>
+
+  <div class="cards" style="margin-top: 1.5rem;">
+
+    <!-- Members -->
+    <div class="card">
+      <div class="card-title">Members <span class="card-subtitle">{{ club.members.count }}</span></div>
+      {% if club.members.all %}
+        <ul>
+          {% for m in club.members.all %}
+            <li>
+              <a href="{% url 'member-detail' m.pk %}" style="color: inherit;">{{ m.first_name }} {{ m.last_name }}</a>
+              <span class="meta">
+                S {{ m.singles_rank }} ({{ m.singles_elo }}) ·
+                D {{ m.doubles_rank }} ({{ m.doubles_elo }}) ·
+                MX {{ m.mixed_doubles_rank }} ({{ m.mixed_doubles_elo }})
+              </span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty">No members.</p>
+      {% endif %}
+    </div>
+
+    <!-- Teams -->
+    <div class="card">
+      <div class="card-title">Teams <span class="card-subtitle">{{ club.teams.count }}</span></div>
+      {% if club.teams.all %}
+        <ul>
+          {% for team in club.teams.all %}
+            <li style="padding: 0.3rem 0;">
+              <a href="{% url 'team-detail' team.pk %}" style="color: inherit;">{{ team.name }}</a>
+              {% if team.championships.all %}
+                <span class="meta">
+                  {% for c in team.championships.all %}{{ c.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+                </span>
+              {% endif %}
+              {% if team.members.all %}
+                <div class="sub">
+                  {% for m in team.members.all %}<a href="{% url 'member-detail' m.pk %}" style="color: inherit;">{{ m.first_name }} {{ m.last_name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+                </div>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty">No teams.</p>
+      {% endif %}
+    </div>
+
+  </div>
+{% endblock %}

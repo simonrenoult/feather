@@ -3,7 +3,7 @@
 {% block title %}{{ team.name }} — Feather{% endblock %}
 
 {% block content %}
-  <h1>{{ team.name }} <span class="card-subtitle">{{ team.club }}</span></h1>
+  <h1>{{ team.name }} <span class="card-subtitle"><a href="{% url 'club-detail' team.club.pk %}" style="color: inherit;">{{ team.club }}</a></span></h1>
 
   <div class="cards" style="margin-top: 1.5rem;">
 

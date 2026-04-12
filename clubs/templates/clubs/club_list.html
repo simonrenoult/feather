@@ -9,7 +9,7 @@
     <div class="cards">
       {% for club in clubs %}
         <div class="card">
-          <div class="card-title">{{ club.name }}</div>
+          <div class="card-title"><a href="{% url 'club-detail' club.pk %}" style="color: inherit; text-decoration: none;">{{ club.name }}</a></div>
           <div class="sections">
 
             <div>

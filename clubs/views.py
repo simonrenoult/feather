@@ -13,6 +13,19 @@ class ClubListView(ListView):
         return Club.objects.prefetch_related('members', 'teams__members')
 
 
+class ClubDetailView(DetailView):
+    model = Club
+    template_name = 'clubs/club_detail.html'
+    context_object_name = 'club'
+
+    def get_queryset(self):
+        return Club.objects.prefetch_related(
+            'members',
+            'teams__members',
+            'teams__championships',
+        )
+
+
 class MemberDetailView(DetailView):
     model = Member
     template_name = 'clubs/member_detail.html'
