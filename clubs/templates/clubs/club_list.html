@@ -1,82 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clubs — Feather</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+{% extends "base.html" %}
 
-    body {
-      font-family: system-ui, sans-serif;
-      background: #f5f5f5;
-      color: #1a1a1a;
-      padding: 2rem;
-    }
+{% block title %}Clubs — Feather{% endblock %}
 
-    h1 { font-size: 1.75rem; margin-bottom: 1.5rem; }
-
-    .empty {
-      color: #666;
-      font-style: italic;
-    }
-
-    .clubs { display: flex; flex-direction: column; gap: 1.5rem; }
-
-    .club {
-      background: #fff;
-      border: 1px solid #e0e0e0;
-      border-radius: 8px;
-      padding: 1.25rem 1.5rem;
-    }
-
-    .club-name {
-      font-size: 1.25rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-    }
-
-    .sections {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
-    .section-title {
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #666;
-      margin-bottom: 0.5rem;
-    }
-
-    ul { list-style: none; }
-
-    li { padding: 0.25rem 0; font-size: 0.9rem; }
-
-    .elo {
-      font-size: 0.75rem;
-      color: #888;
-      margin-left: 0.4rem;
-    }
-
-    .team-members {
-      font-size: 0.8rem;
-      color: #555;
-      margin-top: 0.15rem;
-      padding-left: 0.5rem;
-    }
-  </style>
-</head>
-<body>
+{% block content %}
   <h1>Clubs</h1>
 
   {% if clubs %}
-    <div class="clubs">
+    <div class="cards">
       {% for club in clubs %}
-        <div class="club">
-          <div class="club-name">{{ club.name }}</div>
+        <div class="card">
+          <div class="card-title">{{ club.name }}</div>
           <div class="sections">
 
             <div>
@@ -85,8 +18,8 @@
                 <ul>
                   {% for member in club.members.all %}
                     <li>
-                      {{ member.first_name }} {{ member.last_name }}
-                      <span class="elo">
+                      <a href="{% url 'member-detail' member.pk %}" style="color: inherit;">{{ member.first_name }} {{ member.last_name }}</a>
+                      <span class="meta">
                         S {{ member.singles_rank }} ({{ member.singles_elo }}) ·
                         D {{ member.doubles_rank }} ({{ member.doubles_elo }}) ·
                         MX {{ member.mixed_doubles_rank }} ({{ member.mixed_doubles_elo }})
@@ -105,10 +38,10 @@
                 <ul>
                   {% for team in club.teams.all %}
                     <li>
-                      {{ team.name }}
+                      <a href="{% url 'team-detail' team.pk %}" style="color: inherit;">{{ team.name }}</a>
                       {% if team.members.all %}
-                        <div class="team-members">
-                          {% for m in team.members.all %}{{ m.first_name }} {{ m.last_name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+                        <div class="sub">
+                          {% for m in team.members.all %}<a href="{% url 'member-detail' m.pk %}" style="color: inherit;">{{ m.first_name }} {{ m.last_name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
                         </div>
                       {% endif %}
                     </li>
@@ -126,5 +59,4 @@
   {% else %}
     <p class="empty">No clubs yet.</p>
   {% endif %}
-</body>
-</html>
+{% endblock %}

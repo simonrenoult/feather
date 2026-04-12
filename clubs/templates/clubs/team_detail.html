@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}{{ team.name }} — Feather{% endblock %}
+
+{% block content %}
+  <h1>{{ team.name }} <span class="card-subtitle">{{ team.club }}</span></h1>
+
+  <div class="cards" style="margin-top: 1.5rem;">
+
+    <!-- Stats -->
+    <div class="card">
+      <div class="card-title">Stats</div>
+      <div class="sections">
+        <div>
+          <div class="section-title">Played</div>
+          <div style="font-size: 1.5rem; font-weight: 700;">{{ stats.total }}</div>
+        </div>
+        <div>
+          <div class="section-title">Wins</div>
+          <div style="font-size: 1.5rem; font-weight: 700; color: #2a7a2a;">
+            {{ stats.wins }}{% if stats.win_pct is not None %} <span class="meta">{{ stats.win_pct }}%</span>{% endif %}
+          </div>
+        </div>
+        <div>
+          <div class="section-title">Losses</div>
+          <div style="font-size: 1.5rem; font-weight: 700; color: #c0392b;">{{ stats.losses }}</div>
+        </div>
+        <div>
+          <div class="section-title">Pending</div>
+          <div style="font-size: 1.5rem; font-weight: 700; color: #888;">{{ stats.pending }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Members -->
+    <div class="card">
+      <div class="card-title">Members <span class="card-subtitle">{{ team.members.count }}</span></div>
+      {% if team.members.all %}
+        <ul>
+          {% for m in team.members.all %}
+            <li>
+              <a href="{% url 'member-detail' m.pk %}" style="color: inherit;">{{ m.first_name }} {{ m.last_name }}</a>
+              <span class="meta">
+                S {{ m.singles_rank }} ({{ m.singles_elo }}) ·
+                D {{ m.doubles_rank }} ({{ m.doubles_elo }}) ·
+                MX {{ m.mixed_doubles_rank }} ({{ m.mixed_doubles_elo }})
+              </span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty">No members.</p>
+      {% endif %}
+    </div>
+
+    <!-- Championships -->
+    <div class="card">
+      <div class="card-title">Championships</div>
+      {% if team.championships.all %}
+        <ul>
+          {% for c in team.championships.all %}
+            <li><a href="{% url 'championship-detail' c.pk %}" style="color: inherit;">{{ c.name }}</a></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty">No championships.</p>
+      {% endif %}
+    </div>
+
+    <!-- Match history -->
+    <div class="card">
+      <div class="card-title">Match history <span class="card-subtitle">{{ stats.total }}</span></div>
+      {% if matches %}
+        <ul>
+          {% for m in matches %}
+            <li style="padding: 0.4rem 0; border-bottom: 1px solid #f0f0f0; font-size: 0.9rem;">
+              <span class="meta">{{ m.championship.name }}</span>
+              {% if m.home_team == team %}
+                <span style="font-size: 0.75rem; background: #f0f0f0; border-radius: 3px; padding: 0 4px; margin: 0 4px;">H</span>
+                vs <a href="{% url 'team-detail' m.away_team.pk %}" style="color: inherit;">{{ m.away_team.name }}</a>
+              {% else %}
+                <span style="font-size: 0.75rem; background: #f0f0f0; border-radius: 3px; padding: 0 4px; margin: 0 4px;">A</span>
+                vs <a href="{% url 'team-detail' m.home_team.pk %}" style="color: inherit;">{{ m.home_team.name }}</a>
+              {% endif %}
+              {% if m.winner %}
+                {% if m.winner == team %}
+                  <span style="color: #2a7a2a; font-size: 0.8rem; margin-left: 0.4rem; font-weight: 600;">W</span>
+                {% else %}
+                  <span style="color: #c0392b; font-size: 0.8rem; margin-left: 0.4rem;">L</span>
+                {% endif %}
+              {% else %}
+                <span class="meta" style="margin-left: 0.4rem;">pending</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty">No matches yet.</p>
+      {% endif %}
+    </div>
+
+  </div>
+{% endblock %}

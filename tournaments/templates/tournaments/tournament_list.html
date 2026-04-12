@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Tournaments — Feather{% endblock %}
+
+{% block content %}
+  <h1>Tournaments</h1>
+
+  {% if tournaments %}
+    <div class="cards">
+      {% for t in tournaments %}
+        <div class="card">
+          <div class="card-title">
+            <a href="{% url 'tournament-detail' t.pk %}" style="color: inherit;">{{ t.name }}</a>
+            <span class="card-subtitle">{{ t.participants.count }} player{{ t.participants.count|pluralize }} · {{ t.matches.count }} match{{ t.matches.count|pluralize:"es" }}</span>
+          </div>
+          <div class="sections">
+
+            <div>
+              <div class="section-title">Participants</div>
+              {% if t.participants.all %}
+                <ul>
+                  {% for p in t.participants.all %}
+                    <li>
+                      <a href="{% url 'member-detail' p.pk %}" style="color: inherit;">{{ p.first_name }} {{ p.last_name }}</a>
+                      <span class="meta">{{ p.club }}</span>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <span class="empty">No participants</span>
+              {% endif %}
+            </div>
+
+            <div>
+              <div class="section-title">Matches</div>
+              {% if t.matches.all %}
+                <ul>
+                  {% for match in t.matches.all %}
+                    <li><a href="{% url 'member-detail' match.player_1.pk %}" style="color: inherit;">{{ match.player_1.first_name }} {{ match.player_1.last_name }}</a> <span class="meta">vs</span> <a href="{% url 'member-detail' match.player_2.pk %}" style="color: inherit;">{{ match.player_2.first_name }} {{ match.player_2.last_name }}</a></li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <span class="empty">No matches</span>
+              {% endif %}
+            </div>
+
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">No tournaments yet.</p>
+  {% endif %}
+{% endblock %}

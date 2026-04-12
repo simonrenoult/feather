@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}{{ member.first_name }} {{ member.last_name }} — Feather{% endblock %}
+
+{% block content %}
+  <h1>{{ member.first_name }} {{ member.last_name }} <span class="card-subtitle">{{ member.club }}</span></h1>
+
+  <div class="cards" style="margin-top: 1.5rem;">
+
+    <!-- ELO / Ranks -->
+    <div class="card">
+      <div class="card-title">Rankings</div>
+      <div class="sections">
+        {% for label, rank, elo in ranks %}
+          <div>
+            <div class="section-title">{{ label }}</div>
+            <div style="font-size: 1.5rem; font-weight: 700;">{{ rank|default:"—" }}</div>
+            <div class="meta">{{ elo }} pts</div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Overall stats -->
+    <div class="card">
+      <div class="card-title">Overall stats</div>
+      <div class="sections">
+        <div>
+          <div class="section-title">Played</div>
+          <div style="font-size: 1.5rem; font-weight: 700;">{{ stats.total_played }}</div>
+        </div>
+        <div>
+          <div class="section-title">Wins</div>
+          <div style="font-size: 1.5rem; font-weight: 700; color: #2a7a2a;">
+            {{ stats.wins }}{% if stats.win_pct is not None %} <span class="meta">{{ stats.win_pct }}%</span>{% endif %}
+          </div>
+        </div>
+        <div>
+          <div class="section-title">Losses</div>
+          <div style="font-size: 1.5rem; font-weight: 700; color: #c0392b;">
+            {{ stats.losses }}{% if stats.loss_pct is not None %} <span class="meta">{{ stats.loss_pct }}%</span>{% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Championship matches -->
+    <div class="card">
+      <div class="card-title">Championship matches <span class="card-subtitle">{{ champ_matches.count }}</span></div>
+      {% if champ_matches %}
+        <ul>
+          {% for m in champ_matches %}
+            <li style="padding: 0.4rem 0; border-bottom: 1px solid #f0f0f0;">
+              <a href="{% url 'championship-detail' m.championship.pk %}" class="meta">{{ m.championship.name }}</a>
+              — <a href="{% url 'team-detail' m.home_team.pk %}" style="color: inherit;">{{ m.home_team.name }}</a> vs <a href="{% url 'team-detail' m.away_team.pk %}" style="color: inherit;">{{ m.away_team.name }}</a>
+              {% if m.winner %}
+                {% if m.winner_id in member_team_ids %}
+                  <span style="color: #2a7a2a; font-size: 0.8rem; margin-left: 0.4rem;">W</span>
+                {% else %}
+                  <span style="color: #c0392b; font-size: 0.8rem; margin-left: 0.4rem;">L</span>
+                {% endif %}
+              {% else %}
+                <span class="meta" style="margin-left: 0.4rem;">pending</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty">No championship matches.</p>
+      {% endif %}
+    </div>
+
+    <!-- Tournament matches -->
+    <div class="card">
+      <div class="card-title">Tournament matches <span class="card-subtitle">{{ tourn_matches.count }}</span></div>
+      {% if tourn_matches %}
+        <ul>
+          {% for m in tourn_matches %}
+            <li style="padding: 0.4rem 0; border-bottom: 1px solid #f0f0f0;">
+              <a href="{% url 'tournament-detail' m.tournament.pk %}" class="meta">{{ m.tournament.name }}</a>
+              — <a href="{% url 'member-detail' m.player_1.pk %}" style="color: inherit;">{{ m.player_1.first_name }} {{ m.player_1.last_name }}</a> vs <a href="{% url 'member-detail' m.player_2.pk %}" style="color: inherit;">{{ m.player_2.first_name }} {{ m.player_2.last_name }}</a>
+              {% if m.winner %}
+                {% if m.winner == member %}
+                  <span style="color: #2a7a2a; font-size: 0.8rem; margin-left: 0.4rem;">W</span>
+                {% else %}
+                  <span style="color: #c0392b; font-size: 0.8rem; margin-left: 0.4rem;">L</span>
+                {% endif %}
+              {% else %}
+                <span class="meta" style="margin-left: 0.4rem;">pending</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty">No tournament matches.</p>
+      {% endif %}
+    </div>
+
+    <!-- Competitions -->
+    <div class="card">
+      <div class="card-title">Competitions</div>
+      <div class="sections">
+        <div>
+          <div class="section-title">Teams</div>
+          {% if member_teams %}
+            <ul>{% for team in member_teams %}<li><a href="{% url 'team-detail' team.pk %}" style="color: inherit;">{{ team.name }}</a> <span class="meta">{{ team.club }}</span></li>{% endfor %}</ul>
+          {% else %}
+            <span class="empty">None</span>
+          {% endif %}
+        </div>
+        <div>
+          <div class="section-title">Championships</div>
+          {% if championships %}
+            <ul>{% for id, name in championships %}<li><a href="{% url 'championship-detail' id %}" style="color: inherit;">{{ name }}</a></li>{% endfor %}</ul>
+          {% else %}
+            <span class="empty">None</span>
+          {% endif %}
+        </div>
+        <div>
+          <div class="section-title">Tournaments</div>
+          {% if tournaments %}
+            <ul>{% for t in tournaments %}<li><a href="{% url 'tournament-detail' t.pk %}" style="color: inherit;">{{ t.name }}</a></li>{% endfor %}</ul>
+          {% else %}
+            <span class="empty">None</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+  </div>
+{% endblock %}

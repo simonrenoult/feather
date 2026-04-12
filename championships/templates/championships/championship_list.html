@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Championships — Feather{% endblock %}
+
+{% block content %}
+  <h1>Championships</h1>
+
+  {% if championships %}
+    <div class="cards">
+      {% for c in championships %}
+        <div class="card">
+          <div class="card-title">
+            <a href="{% url 'championship-detail' c.pk %}" style="color: inherit;">{{ c.name }}</a>
+            <span class="card-subtitle">{{ c.teams.count }} team{{ c.teams.count|pluralize }} · {{ c.matches.count }} match{{ c.matches.count|pluralize:"es" }}</span>
+          </div>
+          <div class="sections">
+
+            <div>
+              <div class="section-title">Teams</div>
+              {% if c.teams.all %}
+                <ul>
+                  {% for team in c.teams.all %}
+                    <li>
+                      <a href="{% url 'team-detail' team.pk %}" style="color: inherit;">{{ team.name }}</a>
+                      <span class="meta">{{ team.club }}</span>
+                      {% if team.members.all %}
+                        <div class="sub">
+                          {% for m in team.members.all %}<a href="{% url 'member-detail' m.pk %}" style="color: inherit;">{{ m.first_name }} {{ m.last_name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+                        </div>
+                      {% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <span class="empty">No teams</span>
+              {% endif %}
+            </div>
+
+            <div>
+              <div class="section-title">Fixtures</div>
+              {% if c.matches.all %}
+                <ul>
+                  {% for match in c.matches.all %}
+                    <li><a href="{% url 'team-detail' match.home_team.pk %}" style="color: inherit;">{{ match.home_team.name }}</a> <span class="meta">vs</span> <a href="{% url 'team-detail' match.away_team.pk %}" style="color: inherit;">{{ match.away_team.name }}</a></li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <span class="empty">No fixtures</span>
+              {% endif %}
+            </div>
+
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">No championships yet.</p>
+  {% endif %}
+{% endblock %}

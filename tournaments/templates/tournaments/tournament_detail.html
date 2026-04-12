@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}{{ tournament.name }} — Feather{% endblock %}
+
+{% block content %}
+  <h1>{{ tournament.name }}</h1>
+
+  <div class="cards" style="margin-top: 1.5rem;">
+
+    <!-- Standings -->
+    <div class="card">
+      <div class="card-title">Standings</div>
+      {% if standings %}
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+          <thead>
+            <tr style="border-bottom: 2px solid #e0e0e0; text-align: left;">
+              <th style="padding: 0.4rem 0.5rem;">#</th>
+              <th style="padding: 0.4rem 0.5rem;">Player</th>
+              <th style="padding: 0.4rem 0.5rem; text-align: center;">P</th>
+              <th style="padding: 0.4rem 0.5rem; text-align: center; color: #2a7a2a;">W</th>
+              <th style="padding: 0.4rem 0.5rem; text-align: center; color: #c0392b;">L</th>
+              <th style="padding: 0.4rem 0.5rem; text-align: center; color: #888;">—</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in standings %}
+              <tr style="border-bottom: 1px solid #f0f0f0;">
+                <td style="padding: 0.4rem 0.5rem; color: #888;">{{ forloop.counter }}</td>
+                <td style="padding: 0.4rem 0.5rem;">
+                  <a href="{% url 'member-detail' row.player.pk %}" style="color: inherit; font-weight: 500;">{{ row.player.first_name }} {{ row.player.last_name }}</a>
+                  <span class="meta">{{ row.player.club }}</span>
+                </td>
+                <td style="padding: 0.4rem 0.5rem; text-align: center;">{{ row.played }}</td>
+                <td style="padding: 0.4rem 0.5rem; text-align: center; color: #2a7a2a; font-weight: 600;">{{ row.wins }}</td>
+                <td style="padding: 0.4rem 0.5rem; text-align: center; color: #c0392b;">{{ row.losses }}</td>
+                <td style="padding: 0.4rem 0.5rem; text-align: center; color: #888;">{{ row.pending }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="empty">No participants.</p>
+      {% endif %}
+    </div>
+
+    <!-- Matches -->
+    <div class="card">
+      <div class="card-title">Matches <span class="card-subtitle">{{ tournament.matches.count }}</span></div>
+      {% if tournament.matches.all %}
+        <ul>
+          {% for m in tournament.matches.all %}
+            <li style="padding: 0.4rem 0; border-bottom: 1px solid #f0f0f0; font-size: 0.9rem;">
+              <a href="{% url 'member-detail' m.player_1.pk %}" style="color: inherit;">{{ m.player_1.first_name }} {{ m.player_1.last_name }}</a>
+              <span class="meta">vs</span>
+              <a href="{% url 'member-detail' m.player_2.pk %}" style="color: inherit;">{{ m.player_2.first_name }} {{ m.player_2.last_name }}</a>
+              {% if m.winner %}
+                — <a href="{% url 'member-detail' m.winner.pk %}" style="color: inherit; font-weight: 600;">{{ m.winner.first_name }} {{ m.winner.last_name }}</a> <span class="meta">wins</span>
+              {% else %}
+                <span class="meta" style="margin-left: 0.4rem;">pending</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty">No matches.</p>
+      {% endif %}
+    </div>
+
+  </div>
+{% endblock %}

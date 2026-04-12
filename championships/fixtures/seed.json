@@ -1,0 +1,13 @@
+[
+  {"model": "championships.championship", "pk": 1, "fields": {"name": "Île-de-France Regional League", "teams": [1, 2, 3]}},
+  {"model": "championships.championship", "pk": 2, "fields": {"name": "Paris Open Teams Cup", "teams": [1, 3]}},
+
+  {"model": "championships.match", "pk": 1,  "fields": {"championship": 1, "home_team": 1, "away_team": 2, "winner": 1}},
+  {"model": "championships.match", "pk": 2,  "fields": {"championship": 1, "home_team": 2, "away_team": 1, "winner": 1}},
+  {"model": "championships.match", "pk": 3,  "fields": {"championship": 1, "home_team": 1, "away_team": 3, "winner": 3}},
+  {"model": "championships.match", "pk": 4,  "fields": {"championship": 1, "home_team": 3, "away_team": 1, "winner": 3}},
+  {"model": "championships.match", "pk": 5,  "fields": {"championship": 1, "home_team": 2, "away_team": 3, "winner": 2}},
+  {"model": "championships.match", "pk": 6,  "fields": {"championship": 1, "home_team": 3, "away_team": 2, "winner": null}},
+  {"model": "championships.match", "pk": 7,  "fields": {"championship": 2, "home_team": 1, "away_team": 3, "winner": 1}},
+  {"model": "championships.match", "pk": 8,  "fields": {"championship": 2, "home_team": 3, "away_team": 1, "winner": null}}
+]
