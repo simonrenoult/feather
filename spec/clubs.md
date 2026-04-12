@@ -34,3 +34,9 @@ A club is the central entity. It has members and teams.
 - `club` — FK to Club (cascade delete)
 - `name` — string
 - `members` — M2M to Member (optional)
+
+## Member detail page
+
+Displays: ELO rankings, overall stats (played/wins/losses), match history, and competitions.
+
+**Match history** card combines championship matches (team vs team) and tournament matches (1v1) into a single list. Each row shows: type (Championship / Tournament), competition name (linked), opponent (linked), result (W / L / pending).

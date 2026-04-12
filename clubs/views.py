@@ -47,10 +47,43 @@ class MemberDetailView(DetailView):
         total_wins = champ_wins + tourn_wins
         total_losses = champ_losses + tourn_losses
 
+        match_history = []
+        for m in champ_matches:
+            my_team_id = next((tid for tid in team_ids if tid in (m.home_team_id, m.away_team_id)), None)
+            opponent = m.away_team if m.home_team_id == my_team_id else m.home_team
+            if m.winner_id is None:
+                result = None
+            else:
+                result = 'W' if m.winner_id == my_team_id else 'L'
+            match_history.append({
+                'type': 'Championship',
+                'competition_name': m.championship.name,
+                'competition_pk': m.championship.pk,
+                'competition_url_name': 'championship-detail',
+                'opponent_name': opponent.name,
+                'opponent_pk': opponent.pk,
+                'opponent_url_name': 'team-detail',
+                'result': result,
+            })
+        for m in tourn_matches:
+            opponent = m.player_2 if m.player_1_id == member.pk else m.player_1
+            if m.winner_id is None:
+                result = None
+            else:
+                result = 'W' if m.winner_id == member.pk else 'L'
+            match_history.append({
+                'type': 'Tournament',
+                'competition_name': m.tournament.name,
+                'competition_pk': m.tournament.pk,
+                'competition_url_name': 'tournament-detail',
+                'opponent_name': str(opponent),
+                'opponent_pk': opponent.pk,
+                'opponent_url_name': 'member-detail',
+                'result': result,
+            })
+
         ctx.update({
-            'champ_matches': champ_matches,
-            'tourn_matches': tourn_matches,
-            'member_team_ids': set(team_ids),
+            'match_history': match_history,
             'member_teams': member.teams.select_related('club'),
             'championships': member.teams.prefetch_related('championships').values_list('championships__id', 'championships__name').distinct(),
             'tournaments': member.tournaments.all(),

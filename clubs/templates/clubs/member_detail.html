@@ -44,21 +44,20 @@
       </div>
     </div>
 
-    <!-- Championship matches -->
+    <!-- Match history -->
     <div class="card">
-      <div class="card-title">Championship matches <span class="card-subtitle">{{ champ_matches.count }}</span></div>
-      {% if champ_matches %}
+      <div class="card-title">Match history <span class="card-subtitle">{{ match_history|length }}</span></div>
+      {% if match_history %}
         <ul>
-          {% for m in champ_matches %}
+          {% for m in match_history %}
             <li style="padding: 0.4rem 0; border-bottom: 1px solid #f0f0f0;">
-              <a href="{% url 'championship-detail' m.championship.pk %}" class="meta">{{ m.championship.name }}</a>
-              — <a href="{% url 'team-detail' m.home_team.pk %}" style="color: inherit;">{{ m.home_team.name }}</a> vs <a href="{% url 'team-detail' m.away_team.pk %}" style="color: inherit;">{{ m.away_team.name }}</a>
-              {% if m.winner %}
-                {% if m.winner_id in member_team_ids %}
-                  <span style="color: #2a7a2a; font-size: 0.8rem; margin-left: 0.4rem;">W</span>
-                {% else %}
-                  <span style="color: #c0392b; font-size: 0.8rem; margin-left: 0.4rem;">L</span>
-                {% endif %}
+              <span class="meta" style="font-size: 0.75rem;">{{ m.type }}</span>
+              — <a href="{% url m.competition_url_name m.competition_pk %}" class="meta">{{ m.competition_name }}</a>
+              — vs <a href="{% url m.opponent_url_name m.opponent_pk %}" style="color: inherit;">{{ m.opponent_name }}</a>
+              {% if m.result == 'W' %}
+                <span style="color: #2a7a2a; font-size: 0.8rem; margin-left: 0.4rem;">W</span>
+              {% elif m.result == 'L' %}
+                <span style="color: #c0392b; font-size: 0.8rem; margin-left: 0.4rem;">L</span>
               {% else %}
                 <span class="meta" style="margin-left: 0.4rem;">pending</span>
               {% endif %}
@@ -66,33 +65,7 @@
           {% endfor %}
         </ul>
       {% else %}
-        <p class="empty">No championship matches.</p>
-      {% endif %}
-    </div>
-
-    <!-- Tournament matches -->
-    <div class="card">
-      <div class="card-title">Tournament matches <span class="card-subtitle">{{ tourn_matches.count }}</span></div>
-      {% if tourn_matches %}
-        <ul>
-          {% for m in tourn_matches %}
-            <li style="padding: 0.4rem 0; border-bottom: 1px solid #f0f0f0;">
-              <a href="{% url 'tournament-detail' m.tournament.pk %}" class="meta">{{ m.tournament.name }}</a>
-              — <a href="{% url 'member-detail' m.player_1.pk %}" style="color: inherit;">{{ m.player_1.first_name }} {{ m.player_1.last_name }}</a> vs <a href="{% url 'member-detail' m.player_2.pk %}" style="color: inherit;">{{ m.player_2.first_name }} {{ m.player_2.last_name }}</a>
-              {% if m.winner %}
-                {% if m.winner == member %}
-                  <span style="color: #2a7a2a; font-size: 0.8rem; margin-left: 0.4rem;">W</span>
-                {% else %}
-                  <span style="color: #c0392b; font-size: 0.8rem; margin-left: 0.4rem;">L</span>
-                {% endif %}
-              {% else %}
-                <span class="meta" style="margin-left: 0.4rem;">pending</span>
-              {% endif %}
-            </li>
-          {% endfor %}
-        </ul>
-      {% else %}
-        <p class="empty">No tournament matches.</p>
+        <p class="empty">No matches.</p>
       {% endif %}
     </div>
 
